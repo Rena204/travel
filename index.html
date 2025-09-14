@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник путешествий</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=ВАШ_API_KEY" defer></script>
+    <script src="script.js" defer></script>
+    <style>
+        .star { color: gold; font-size: 1rem; }
+        .star-grey { color: #ccc; font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Дневник путешествий</h1>
+    </header>
+
+    <main>
+        <!-- Авторизация -->
+        <section id="auth-section">
+            <h2>Регистрация / Вход</h2>
+            <input type="text" id="username" placeholder="Имя">
+            <input type="password" id="password" placeholder="Пароль">
+            <button id="login-btn">Войти / Зарегистрироваться</button>
+        </section>
+
+        <!-- Добавление путешествия и фильтры -->
+        <section id="travel-section" class="hidden">
+            <div class="top-bar">
+                <div class="filters">
+                    <input type="text" id="filter-location" placeholder="Фильтр по местоположению">
+                    <input type="number" id="filter-cost" placeholder="Макс. стоимость">
+                    <button id="apply-filter">Применить фильтр</button>
+                    <button id="clear-filter">Сбросить фильтр</button>
+                </div>
+            </div>
+
+            <h2>Добавить путешествие</h2>
+            <div class="form-grid">
+                <input type="text" id="travel-title" placeholder="Название путешествия">
+                <textarea id="travel-description" placeholder="Описание"></textarea>
+                <input type="number" id="travel-cost" placeholder="Стоимость">
+                <input type="text" id="travel-location" placeholder="Местоположение (адрес)">
+                <input type="file" id="travel-image">
+                <input type="text" id="heritage-places" placeholder="Места культурного наследия (через запятую)">
+                <input type="number" id="rating-mobility" placeholder="Удобство передвижения (1-5)" min="1" max="5">
+                <input type="number" id="rating-safety" placeholder="Безопасность (1-5)" min="1" max="5">
+                <input type="number" id="rating-population" placeholder="Населенность (1-5)" min="1" max="5">
+                <input type="number" id="rating-nature" placeholder="Растительность (1-5)" min="1" max="5">
+            </div>
+            <button id="add-travel-btn">Добавить путешествие</button>
+
+            <h2>Все путешествия</h2>
+            <div id="travel-list" class="grid"></div>
+
+            <h2>Карта путешествий</h2>
+            <div id="map" style="width:100%; height:400px;"></div>
+        </section>
+    </main>
+</body>
+</html>
